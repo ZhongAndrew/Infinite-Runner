@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8fd3f4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="貓咪跑酷 — 2.5D 無限跑酷小遊戲 MVP" />
+    <title>貓咪跑酷 Cat Runner</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🐱</text></svg>" />
+    <!-- style.css is imported from src/main.js so Vite bundles it. -->
+  </head>
+  <body>
+    <!-- Three.js canvas is injected here -->
+    <div id="game-root"></div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- HUD / UI overlay. Pointer events are disabled by default so touch   -->
+    <!-- gestures reach the canvas; only buttons re-enable them.             -->
+    <!-- ------------------------------------------------------------------ -->
+    <div id="ui" aria-live="polite">
+      <!-- In-game HUD -->
+      <div id="hud" class="hud is-hidden">
+        <div class="hud__stat hud__stat--score">
+          <span class="hud__label">SCORE</span>
+          <span id="hud-score" class="hud__value">0</span>
+        </div>
+        <div class="hud__stat hud__stat--cats">
+          <span class="hud__label">🐟</span>
+          <span id="hud-items" class="hud__value">0</span>
+          <span class="hud__sep">·</span>
+          <span class="hud__label">🐱</span>
+          <span id="hud-cats" class="hud__value">1</span>
+        </div>
+      </div>
+
+      <!-- Start screen -->
+      <section id="screen-start" class="screen">
+        <div class="panel">
+          <h1 class="panel__title">貓咪跑酷</h1>
+          <p class="panel__subtitle">Cat Runner — MVP Prototype</p>
+          <ul class="panel__hints">
+            <li><b>手機</b>：左右滑動換道 · 點一下跳躍</li>
+            <li><b>電腦</b>：← → / A D 換道 · 空白鍵跳躍</li>
+            <li>撿魚讓貓咪加入隊伍（上限 10 隻）</li>
+          </ul>
+          <button id="btn-start" class="btn" type="button">開始遊戲</button>
+        </div>
+      </section>
+
+      <!-- Game over screen -->
+      <section id="screen-over" class="screen is-hidden">
+        <div class="panel">
+          <h2 class="panel__title panel__title--small">遊戲結束</h2>
+          <div class="result">
+            <div class="result__row result__row--main">
+              <span class="result__label">分數</span>
+              <span id="result-score" class="result__value">0</span>
+            </div>
+            <div class="result__row">
+              <span class="result__label">距離</span>
+              <span id="result-distance" class="result__value">0 m</span>
+            </div>
+            <div class="result__row">
+              <span class="result__label">收集魚</span>
+              <span id="result-items" class="result__value">0</span>
+            </div>
+            <div class="result__row">
+              <span class="result__label">貓咪隊伍</span>
+              <span id="result-cats" class="result__value">1</span>
+            </div>
+            <div class="result__row result__row--best">
+              <span class="result__label">最佳</span>
+              <span id="result-best" class="result__value">0</span>
+            </div>
+          </div>
+          <button id="btn-restart" class="btn" type="button">重新開始</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

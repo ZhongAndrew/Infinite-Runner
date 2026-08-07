@@ -1,0 +1,18 @@
+{
+  "name": "cat-runner-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "2.5D endless parkour prototype (Three.js + Vite)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
